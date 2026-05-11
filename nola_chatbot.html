@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nola Suporte</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --nola-red: #e8533a;
+    --nola-dark: #111110;
+    --nola-dark2: #1c1c1a;
+    --nola-dark3: #2a2a27;
+    --nola-border: rgba(255,255,255,0.08);
+    --nola-text: #f0ede8;
+    --nola-muted: rgba(240,237,232,0.45);
+    --nola-user-bg: #e8533a;
+    --nola-bot-bg: #222220;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    background: var(--nola-dark);
+    font-family: var(--font);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(232,83,58,0.06) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 20%, rgba(232,83,58,0.04) 0%, transparent 50%);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 680px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 0.5px solid var(--nola-border);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.04);
+  }
+
+  .header {
+    background: var(--nola-dark2);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 0.5px solid var(--nola-border);
+    flex-shrink: 0;
+  }
+
+  .logo {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--nola-red);
+  }
+
+  .dot2 {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--nola-red);
+    opacity: 0.45;
+    margin-left: -3px;
+  }
+
+  .header-info { flex: 1; }
+  .header-name { color: var(--nola-text); font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+  .header-status { color: var(--nola-muted); font-size: 12px; font-weight: 300; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+
+  .powered-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--nola-muted);
+    background: rgba(255,255,255,0.04);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 0.5px solid var(--nola-border);
+    letter-spacing: 0.02em;
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--nola-dark);
+    scroll-behavior: smooth;
+  }
+
+  .messages::-webkit-scrollbar { width: 3px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  .msg-group { display: flex; flex-direction: column; gap: 3px; }
+  .msg-group.bot { align-items: flex-start; }
+  .msg-group.user { align-items: flex-end; }
+
+  .sender-label {
+    font-size: 11px;
+    color: var(--nola-muted);
+    font-weight: 400;
+    padding: 0 4px;
+    letter-spacing: 0.01em;
+  }
+
+  .bubble {
+    padding: 11px 15px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 82%;
+    word-break: break-word;
+  }
+
+  .msg-group.bot .bubble {
+    background: var(--nola-bot-bg);
+    color: var(--nola-text);
+    border-radius: 4px 14px 14px 14px;
+    border: 0.5px solid rgba(255,255,255,0.07);
+  }
+
+  .msg-group.user .bubble {
+    background: var(--nola-red);
+    color: #fff;
+    border-radius: 14px 4px 14px 14px;
+  }
+
+  .time {
+    font-size: 10.5px;
+    color: rgba(240,237,232,0.25);
+    padding: 0 4px;
+    font-family: var(--mono);
+  }
+
+  .typing-bubble {
+    background: var(--nola-bot-bg);
+    border: 0.5px solid rgba(255,255,255,0.07);
+    border-radius: 4px 14px 14px 14px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .typing-bubble span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(240,237,232,0.35);
+    animation: pulse 1.3s ease-in-out infinite;
+  }
+  .typing-bubble span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-bubble span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes pulse {
+    0%, 60%, 100% { transform: scale(1); opacity: 0.35; }
+    30% { transform: scale(1.3); opacity: 0.9; }
+  }
+
+  .input-area {
+    padding: 14px 16px;
+    background: var(--nola-dark2);
+    border-top: 0.5px solid var(--nola-border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  textarea {
+    flex: 1;
+    background: var(--nola-dark3);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 10px 16px;
+    color: var(--nola-text);
+    font-family: var(--font);
+    font-size: 13.5px;
+    resize: none;
+    outline: none;
+    height: 42px;
+    max-height: 110px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+    overflow: hidden;
+  }
+
+  textarea::placeholder { color: rgba(240,237,232,0.25); }
+  textarea:focus { border-color: rgba(232,83,58,0.5); }
+
+  .send-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--nola-red);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+
+  .send-btn:hover { opacity: 0.88; transform: scale(1.04); }
+  .send-btn:active { transform: scale(0.96); }
+
+  .send-btn svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .footer {
+    text-align: center;
+    padding: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(240,237,232,0.18);
+    background: var(--nola-dark2);
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  .msg-group { animation: fadeUp 0.2s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <div class="dot"></div>
+      <div class="dot2"></div>
+    </div>
+    <div class="header-info">
+      <div class="header-name">Nola Suporte</div>
+      <div class="header-status">
+        <div class="status-dot"></div>
+        Assistente virtual · online
+      </div>
+    </div>
+    <div class="powered-tag">IA · Groq</div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg-group bot">
+      <div class="sender-label">Nola</div>
+      <div class="bubble">Olá! Sou o assistente de suporte da Nola. Como posso te ajudar hoje?</div>
+      <div class="time" id="init-time"></div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <textarea id="input" placeholder="Digite sua dúvida..." rows="1"></textarea>
+    <button class="send-btn" onclick="sendMessage()" aria-label="Enviar">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+  <div class="footer">Powered by Nola CS &middot; N8N + Groq + Google Sheets</div>
+</div>
+
+<script>
+const WEBHOOK = "https://miraius.app.n8n.cloud/webhook/2c362221-1e13-4265-8c71-63570b5fab3e/chat";
+const messagesEl = document.getElementById("messages");
+const inputEl = document.getElementById("input");
+
+function getTime() {
+  return new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+}
+
+document.getElementById("init-time").textContent = getTime();
+
+function addMessage(text, role) {
+  const group = document.createElement("div");
+  group.className = "msg-group " + role;
+  const label = role === "bot" ? "Nola" : "Você";
+  group.innerHTML = `
+    <div class="sender-label">${label}</div>
+    <div class="bubble">${text}</div>
+    <div class="time">${getTime()}</div>
+  `;
+  messagesEl.appendChild(group);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function addTyping() {
+  const group = document.createElement("div");
+  group.className = "msg-group bot";
+  group.id = "typing";
+  group.innerHTML = `
+    <div class="sender-label">Nola</div>
+    <div class="typing-bubble"><span></span><span></span><span></span></div>
+  `;
+  messagesEl.appendChild(group);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById("typing");
+  if (t) t.remove();
+}
+
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  inputEl.value = "";
+  inputEl.style.height = "42px";
+  addMessage(text, "user");
+  addTyping();
+
+  try {
+    const res = await fetch(WEBHOOK, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({action: "sendMessage", chatInput: text, sessionId: "nola-chat-ui"})
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data?.output || data?.[0]?.output || "Não consegui processar sua dúvida agora. Tente novamente.";
+    addMessage(reply, "bot");
+  } catch(e) {
+    removeTyping();
+    addMessage("Erro ao conectar. Verifique se o fluxo está ativo no N8N.", "bot");
+  }
+}
+
+inputEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+inputEl.addEventListener("input", () => {
+  inputEl.style.height = "42px";
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + "px";
+});
+</script>
+</body>
+</html>
